@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2JZ-GTE engine | Vansh Suri</title>
+  <meta name="description" content="A 2JZ-GTE straight six modelled part by part in SolidWorks as a tribute to the Toyota Supra. Build it, run it and pull it apart in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2c230'/%3E%3Cpath d='M7 8h5l4 11 4-11h5l-7 17h-4z' fill='%230d2b32'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
+  <style>
+    #jz .stage { min-height: 36rem; }
+    #jz .pair { grid-template-columns: 1fr 1fr; }
+    #jz .picker button:disabled { opacity: .45; cursor: default; }
+    #jz fieldset[hidden], #jz .strokes[hidden] { display: none; }
+    #jz fieldset { display: grid; gap: .75rem; }
+    #jz .strokes { position: absolute; left: 1rem; top: 1rem; margin: 0; padding: .7rem .9rem; list-style: none; background: #fff; border-radius: 4px; color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.6; pointer-events: none; }
+    #jz .strokes i { display: inline-block; width: .85rem; height: .85rem; border-radius: 50%; margin-right: .5rem; vertical-align: -1px; }
+    .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, 100%), 1fr)); gap: 1rem; width: 100%; margin: .5rem 0 0; padding: 0; list-style: none; }
+    .parts li { display: grid; min-width: 0; }
+    .parts button { display: grid; grid-template-rows: 8.5rem auto; gap: .6rem; padding: .8rem; text-align: left; font: inherit; font-size: 1rem; line-height: 1.3; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+    .parts button:hover, .parts button[aria-pressed=true] { border-color: var(--ink); background: var(--tag); }
+    .parts img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+    .parts b { display: block; } .parts small { color: var(--text); font-size: .9375rem; }
+    .build { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 2rem 1.75rem; width: 100%; margin: .5rem 0 0; padding: 0; list-style: none; }
+    .build li { display: grid; gap: .5rem; align-content: start; min-width: 0; }
+    .build img { width: 100%; height: 15rem; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; padding: .75rem; }
+    .build button { justify-self: start; font: inherit; font-weight: 600; color: var(--teal); background: none; border: 0; padding: .4rem 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+    .fires { display: grid; grid-template-columns: repeat(6, 1fr); gap: .35rem; } .fires span { display: grid; place-items: center; height: 2.5rem; border-radius: 4px; background: #7d8a8d; color: #fff; font-weight: 700; } .fires + p { margin-top: -.35rem; font-size: 1rem; line-height: 1.3; } .fires span[data-now=power] { box-shadow: 0 0 0 3px var(--ink); }
+    @media (max-width: 64rem) { #jz .stage { order: -2; min-height: 0; height: clamp(17rem, 46vh, 30rem); } #jz .info { order: -1; border-top: 0; min-height: 6.5rem; } #jz .strokes { font-size: .875rem; padding: .4rem .6rem; line-height: 1.5; } }
+    @media (max-height: 34rem) { #jz .stage { position: relative; } }
+    @media (max-width: 44rem) { #jz .strokes { left: 0; right: 0; top: 0; display: flex; justify-content: space-between; border-radius: 0; font-size: .8125rem; padding: .35rem .7rem; } #jz .strokes i { width: .7rem; height: .7rem; margin-right: .3rem; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Vansh Suri</a>
+      <nav aria-label="Main">
+        <a href="index.html">Projects</a>
+        <a href="coded-projects.html">Coded projects</a>
+        <a href="index.html#about">About</a>
+      </nav>
+<!--ICONS-->
+    </div>
+  </header>
+  <main class="wrap project">
+    <div class="title">
+      <h1><span class="keep">2JZ-GTE</span> engine</h1>
+      <p>My tribute to the twin-turbo straight six that made the Toyota Supra famous. I modelled 60 different parts one at a time, then put them together from the crankshaft up until it could run.</p>
+    </div>
+
+    <section class="panel" id="jz" aria-label="Interactive 2JZ engine">
+      <div class="stage">
+        <img class="poster" src="images/2jz/card.jpg" width="1400" height="900" alt="A twin-turbo 2JZ-GTE straight-six engine.">
+        <ul class="strokes" data-key hidden>
+          <li><i style="background:#2f7fc4"></i>Intake</li><li><i style="background:#7a5cc0"></i>Compression</li><li><i style="background:#e2571a"></i>Power</li><li><i style="background:#7d8a8d"></i>Exhaust</li>
+        </ul>
+        <div class="zoom"><button type="button" data-zoom="0.8" aria-label="Zoom in">+</button><button type="button" data-zoom="1.25" aria-label="Zoom out">&minus;</button></div>
+      </div>
+      <div class="controls">
+        <fieldset><legend>What to look at</legend><div class="picker one" role="group" aria-label="What to look at">
+          <button type="button" data-mode="build" aria-pressed="true">Build it</button>
+          <button type="button" data-mode="run" aria-pressed="false">See it run</button>
+          <button type="button" data-mode="apart" aria-pressed="false">Pull it apart</button>
+        </div></fieldset>
+        <fieldset data-for="build"><legend>Step by step</legend>
+          <div class="picker one"><button type="button" data-tour>Watch it go together</button></div>
+          <div class="picker two pair"><button type="button" data-back>Back</button><button type="button" data-on>Next</button></div>
+          <label class="slide"><span>Step</span><output data-count>14 of 14</output><input type="range" data-step min="1" max="14" step="1" value="14"></label>
+        </fieldset>
+        <fieldset data-for="run" hidden><legend>Cut open</legend>
+          <div class="picker two pair" role="group" aria-label="Which view"><button type="button" data-view="six" aria-pressed="true">All six</button><button type="button" data-view="one" aria-pressed="false">Just one</button></div>
+          <div class="fires" role="list" aria-label="Cylinders in firing order"><span role="listitem" data-cyl="1">1</span><span role="listitem" data-cyl="5">5</span><span role="listitem" data-cyl="3">3</span><span role="listitem" data-cyl="6">6</span><span role="listitem" data-cyl="2">2</span><span role="listitem" data-cyl="4">4</span></div>
+          <p>Cylinders in the order they fire</p>
+          <div class="picker one"><button type="button" data-play>Run it</button></div>
+          <div class="picker two pair" role="group" aria-label="Speed"><button type="button" data-pace="60" aria-pressed="true">Slow</button><button type="button" data-pace="300" aria-pressed="false">Fast</button></div>
+          <label class="slide"><span>Turn the crankshaft</span><output data-deg>0°</output><input type="range" data-turn min="0" max="720" step="1" value="0"></label>
+        </fieldset>
+        <fieldset data-for="apart" hidden><legend>Spread</legend>
+          <label class="slide"><span>How far apart</span><output></output><input type="range" data-pull min="0" max="100" step="1" value="100"></label>
+        </fieldset>
+      </div>
+      <p class="info" data-info aria-live="off"><strong>Loading the engine</strong><span><!--PIECES--> pieces, one moment.</span></p>
+    </section>
+
+    <section class="block">
+      <h2>How it works</h2>
+      <dl class="facts">
+        <div><dt>Suck, squeeze, bang, blow</dt><dd>Each cylinder pulls in air and fuel, squeezes it, burns it, then pushes out what is left. That is four trips of the piston, or two turns of the crankshaft.</dd></div>
+        <div><dt>Six cylinders taking turns</dt><dd>They fire in the order 1, 5, 3, 6, 2, 4. Something is always pushing, and the pistons cancel out each other's shaking. That is why a straight six feels so smooth.</dd></div>
+        <div><dt>The cams keep time</dt><dd>A toothed belt turns two camshafts at exactly half the crankshaft's speed. Their egg-shaped lobes push 24 valves open at the right moment.</dd></div>
+        <div><dt>The T is for turbo</dt><dd>Exhaust gas on its way out spins two small fans. Each one drives another fan that pushes extra air into the engine. More air means more fuel, and more power.</dd></div>
+      </dl>
+    </section>
+
+    <section class="block">
+      <h2>Every part on its own</h2>
+      <p>60 different parts, <!--PIECES--> pieces in the finished engine. Pick one to turn it around in 3D.</p>
+      <ul class="parts">
+<!--PARTS-->
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>How it went together</h2>
+      <p>These are straight from SolidWorks, in the order I assembled it.</p>
+      <ol class="build">
+<!--STEPS-->
+      </ol>
+    </section>
+
+    <section class="block">
+      <h2>The numbers behind it</h2>
+      <p>I started from Toyota's 1997 Supra repair manual. Anything I couldn't find in print is marked as my own.</p>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">What</th><th scope="col" class="num">This model</th><th scope="col">Where it comes from</th></tr></thead>
+        <tbody>
+<!--NUMBERS-->
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="block">
+      <h2>How it was checked</h2>
+      <ol class="steps three">
+<!--CHECKS-->
+      </ol>
+      <a class="button" href="https://github.com/Vsuri3/2jz-engine">Get the SolidWorks files</a>
+    </section>
+
+    <section class="block">
+      <h2>What it can't do yet</h2>
+      <ul class="plain">
+<!--LIMITS-->
+      </ul>
+    </section>    <ul class="tags" aria-label="Made with"><li>SolidWorks</li><li>SolidWorks API</li><li>C#</li><li>three.js</li></ul>
+    <a class="next" href="rotary.html"><span>Next project</span><b>RX-7 rotary engine</b><span>The rival from Mazda. No pistons and no valves at all.</span></a>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Vansh Suri, London, Ontario</span>
+      <a href="mailto:surivansh2008@gmail.com">surivansh2008@gmail.com</a>
+    </div>
+  </footer>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script src="models/2jz.js"></script>
+  <script type="module" src="2jz.js"></script>
+</body>
+</html>
